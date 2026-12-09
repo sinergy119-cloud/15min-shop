@@ -29,7 +29,7 @@
     --gold:#ffd166; --kakao:#fee500; --kakao-ink:#191919;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:break-word;}
   .wrap{max-width:680px;margin:0 auto;padding:18px 16px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;}
   .top-badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.45);color:var(--gold);font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;}
   h1{margin:0;font-size:22px;line-height:1.3;font-weight:900;letter-spacing:-0.02em;}
@@ -51,13 +51,20 @@
   .cta-note strong{color:var(--gold);font-weight:800;}
   .info-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;}
   .info-title{font-size:14px;font-weight:800;color:var(--gold);}
-  .info-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.45;color:var(--ink);}
-  .info-list li{display:flex;gap:8px;align-items:flex-start;}
+  .info-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:clamp(10.4px,2.9vw,13.5px);line-height:1.45;letter-spacing:-0.01em;color:var(--ink);}
+  .info-list li{display:flex;gap:6px;align-items:flex-start;}
+  .info-list strong{font-weight:900;}
   .dot{color:var(--purple2);font-weight:900;}
   .share-row{display:flex;gap:8px;}
   .btn-sub{flex:1;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:700;padding:12px;border-radius:12px;cursor:pointer;text-align:center;}
   .btn-sub:active{transform:scale(.98);}
   .foot{text-align:center;font-size:12px;color:var(--dim);margin-top:4px;}
+
+  /* 모바일: 카드 여백을 조금 줄여 핵심 포인트가 한 줄에 들어가도록 폭 확보 */
+  @media (max-width:480px){
+    .wrap{padding-left:14px;padding-right:14px;}
+    .info-card{padding:12px;}
+  }
 </style>
 </head>
 <body>
@@ -90,8 +97,8 @@
   <div class="info-card">
     <div class="info-title">핵심 포인트</div>
     <ul class="info-list">
-      <li><span class="dot">•</span><span><strong>기존 매장 활용</strong> — 인테리어 부담 없이 남는 1인 공간으로 바로 시작</span></li>
-      <li><span class="dot">•</span><span><strong>본사 3단계 교육</strong> — 장비 사용·고객 상담·AI 홍보까지 단계별 지원</span></li>
+      <li><span class="dot">•</span><span><strong>기존 매장 활용</strong> — 인테리어 없이 1인 공간에 바로 시작</span></li>
+      <li><span class="dot">•</span><span><strong>본사 3단계 교육</strong> — 장비·상담·AI 홍보까지 단계별 지원</span></li>
       <li><span class="dot">•</span><span><strong>연말 특별 혜택</strong> — 12월 27일까지 조은젤 최대 20개 추가 지원</span></li>
     </ul>
   </div>
