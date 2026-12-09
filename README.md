@@ -4,5 +4,5 @@
 
 - 공개 주소: https://sinergy119-cloud.github.io/15min-shop/
 - `index.html` — 랜딩 페이지 (영상 자동 로드 + 카톡 상담 버튼 + 공유/링크복사)
-- `video.mp4` — 1080p 60초 홍보영상 (14.3MB)
-- `og-thumb.jpg` — 카카오톡 미리보기 썸네일 (1200×675)
+- `video.mp4` — 1080p(16:9) 60초 홍보영상 (16.5MB, v=7 최종본)
+- `og-thumb.jpg` — 카카오톡 미리보기 썸네일 (1200×675, 절대 URL + `?v=6` 캐시버스팅)
