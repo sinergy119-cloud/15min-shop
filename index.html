@@ -37,6 +37,20 @@
 
   .video-stage{display:flex;justify-content:center;}
   .video-card{background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.45);width:100%;aspect-ratio:16/9;transition:max-width .25s ease;}
+  .video-box{position:relative;}
+
+  /* 영상 위 플로팅 카톡 채널 버튼 — 기본은 반투명 다크/골드, 엔드카드·일시정지 시 카카오 옐로로 강조 */
+  .kakao-float{position:absolute;top:12px;right:12px;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 8px;border-radius:999px;background:rgba(24,17,28,.62);border:1px solid rgba(255,209,102,.55);color:var(--gold);text-decoration:none;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:12.5px;font-weight:800;line-height:1.15;letter-spacing:-0.01em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .2s ease;}
+  .kakao-float .ico{font-size:13px;line-height:1;}
+  .kakao-float:hover{color:#fff0c2;border-color:rgba(255,209,102,.9);}
+  .kakao-float:active{transform:scale(.97);}
+  .kakao-float.is-hot{background:var(--kakao);color:var(--kakao-ink);border-color:var(--kakao);box-shadow:0 8px 22px rgba(254,229,0,.42),0 0 0 0 rgba(254,229,0,.55);animation:kakaoPulse 1.9s cubic-bezier(.22,.61,.36,1) infinite;}
+  @keyframes kakaoPulse{
+    0%{box-shadow:0 8px 22px rgba(254,229,0,.45),0 0 0 0 rgba(254,229,0,.55);}
+    70%{box-shadow:0 8px 22px rgba(254,229,0,.30),0 0 0 10px rgba(254,229,0,0);}
+    100%{box-shadow:0 8px 22px rgba(254,229,0,.45),0 0 0 0 rgba(254,229,0,0);}
+  }
+  @media (prefers-reduced-motion:reduce){.kakao-float.is-hot{animation:none;}}
   .video-card.is-portrait{aspect-ratio:9/16;max-width:420px;}
   .video-card.is-landscape{aspect-ratio:16/9;max-width:none;}
   video{width:100%;height:100%;display:block;background:#000;object-fit:contain;}
@@ -74,10 +88,11 @@
   <p class="sub">기존 매장 그대로, 작은 공간만 내어주면 시작되는 더조은15분샵 초음파 테라피 샵인샵을 60초 영상으로 확인해 보세요.</p>
 
   <div class="video-stage">
-    <div id="videoCard" class="video-card">
+    <div id="videoCard" class="video-card video-box">
       <video id="promoVideo" controls playsinline preload="metadata" poster="og-thumb.jpg?v=6">
         <source src="video.mp4?v=8" type="video/mp4">
       </video>
+      <a id="kakaoFloat" class="kakao-float" href="https://pf.kakao.com/_xcxexnxmX" target="_blank" rel="noopener" aria-label="카카오톡 채널 더조은15분샵 1:1 상담 바로가기"><span class="ico" aria-hidden="true">💬</span><span>카톡 채널 상담</span></a>
     </div>
   </div>
 
@@ -169,6 +184,37 @@
 
   apply(detect());
 })();
+</script>
+<script>
+  // 영상 위 플로팅 카톡 버튼: 클릭이 <video>로 전파되지 않게 막고,
+  // 엔드카드 구간(54초 이후)·일시정지·재생 완료 시 카카오 옐로 강조
+  (function () {
+    var btn = document.getElementById('kakaoFloat');
+    var video = document.getElementById('promoVideo');
+    if (!btn || !video) return;
+    var HOT_FROM = 54;
+    var started = false;
+
+    ['click', 'pointerdown', 'mousedown', 'touchstart', 'keydown'].forEach(function (type) {
+      btn.addEventListener(type, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+
+    function render() {
+      var t = video.currentTime || 0;
+      var hot = video.ended || (started && video.paused) || (!video.paused && t >= HOT_FROM);
+      btn.classList.toggle('is-hot', hot);
+    }
+
+    video.addEventListener('play', function () { started = true; render(); });
+    video.addEventListener('playing', render);
+    video.addEventListener('pause', render);
+    video.addEventListener('timeupdate', render);
+    video.addEventListener('seeking', render);
+    video.addEventListener('seeked', render);
+    video.addEventListener('ended', render);
+    video.addEventListener('loadstart', function () { started = false; render(); });
+    render();
+  })();
 </script>
 <script>
   const btnShare = document.getElementById('btnShare');
