@@ -2,86 +2,92 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>15min-shop 모바일 첫 화면 검증 (390x844) — 임시 페이지</title>
+<title>15min-shop 모바일 첫 화면 검증 — 임시 페이지</title>
 <style>
   body{margin:0;background:#0d0a10;color:#fff;font:12.5px/1.45 -apple-system,'Malgun Gothic',sans-serif;word-break:keep-all;}
-  .row{display:flex;gap:16px;padding:8px 16px 0;align-items:flex-start;}
+  .row{display:flex;gap:14px;padding:8px 16px 0;align-items:flex-start;}
   .col{width:390px;}
-  .col.narrow{width:360px;}
-  .cap{height:72px;overflow:hidden;font-size:11.5px;line-height:1.4;}
+  .cap{height:86px;overflow:hidden;font-size:11.5px;line-height:1.38;}
   .cap b{color:#ffd166;}
   .ok{color:#6ee7a0;font-weight:800;}
   .ng{color:#ff8080;font-weight:800;}
   iframe{border:0;display:block;background:#18111c;}
   .edge{position:relative;}
-  .edge:after{content:"↑ 첫 화면(뷰포트) 끝";position:absolute;left:0;bottom:0;font-size:10px;color:#ffd166;background:rgba(255,209,102,.14);padding:1px 6px;}
+  .edge:after{content:"↑ 첫 화면(뷰포트) 끝";position:absolute;left:0;bottom:0;font-size:10px;color:#ffd166;background:rgba(255,209,102,.18);padding:1px 6px;}
 </style>
 </head>
 <body>
 <div class="row">
   <div class="col">
-    <div class="cap" id="capA"><b>BEFORE</b> 수정 전 (390×844)…</div>
-    <div class="edge"><iframe id="fA" src="./_before.html?v=1" width="390" height="844" scrolling="no"></iframe></div>
+    <div class="cap" id="capA"><b>BEFORE</b> 수정 전 · 390×844</div>
+    <div class="edge"><iframe id="fA" src="./_before.html?v=2" width="390" height="844"></iframe></div>
   </div>
   <div class="col">
-    <div class="cap" id="capB"><b>AFTER</b> 수정 후 라이브 (390×844)…</div>
-    <div class="edge"><iframe id="fB" src="./?v=10" width="390" height="844" scrolling="no"></iframe></div>
+    <div class="cap" id="capB"><b>AFTER</b> 수정 후 라이브 · 390×844</div>
+    <div class="edge"><iframe id="fB" src="./index.html?v=10" width="390" height="844"></iframe></div>
   </div>
-  <div class="col narrow">
-    <div class="cap" id="capC"><b>AFTER</b> small (360×740)…</div>
-    <div class="edge"><iframe id="fC" src="./?v=10" width="360" height="740" scrolling="no"></iframe></div>
+  <div class="col">
+    <div class="cap" id="capC"><b>BEFORE</b> 수정 전 · 390×700 (툴바 포함 실제 노출 높이)</div>
+    <div class="edge"><iframe id="fC" src="./_before.html?v=2" width="390" height="700"></iframe></div>
+  </div>
+  <div class="col">
+    <div class="cap" id="capD"><b>AFTER</b> 수정 후 라이브 · 390×700</div>
+    <div class="edge"><iframe id="fD" src="./index.html?v=10" width="390" height="700"></iframe></div>
   </div>
 </div>
 <script>
 (function(){
   function measure(f){
     try{
-      var w=f.contentWindow, d=w.document;
+      var w=f.contentWindow, d=f.contentDocument;
+      if(!d || d.location.href==='about:blank') return null;
       var card=d.getElementById('videoCard');
       if(!card) return null;
       var r=card.getBoundingClientRect();
-      var badge=d.querySelector('.top-badge');
-      var head=d.querySelector('.hero')||badge;
+      var head=d.querySelector('.hero')||d.querySelector('.top-badge');
       var hr=head?head.getBoundingClientRect():null;
-      var toggle=d.querySelector('.view-toggle');
-      var tr=toggle?toggle.getBoundingClientRect():null;
-      var pt=d.querySelector('.info-list');
-      var ptr=pt?pt.getBoundingClientRect():null;
-      return {
-        iw:w.innerWidth, ih:w.innerHeight,
+      var tg=d.querySelector('.view-toggle'), tr=tg?tg.getBoundingClientRect():null;
+      var pt=d.querySelector('.info-list'), ptr=pt?pt.getBoundingClientRect():null;
+      return {iw:w.innerWidth, ih:w.innerHeight,
         cw:Math.round(r.width), ch:Math.round(r.height),
         top:Math.round(r.top), bottom:Math.round(r.bottom),
-        headTop:hr?Math.round(hr.top):null,
-        toggleTop:tr?Math.round(tr.top):null,
+        headTop:hr?Math.round(hr.top):null, toggleTop:tr?Math.round(tr.top):null,
         infoTop:ptr?Math.round(ptr.top):null,
         clipped:Math.max(0, Math.round(r.bottom-w.innerHeight)),
-        scrollH:d.documentElement.scrollHeight,
         mode:card.className.indexOf('is-portrait')>=0?'portrait':'landscape',
-        keepAll:w.getComputedStyle(d.body).wordBreak
-      };
-    }catch(e){ return {error:String(e)}; }
+        wb:w.getComputedStyle(d.body).wordBreak};
+    }catch(e){return {error:String(e)};}
   }
-  function paint(cap,label,m){
-    if(!m){cap.innerHTML='…';return;}
-    if(m.error){cap.innerHTML=label+' 오류: '+m.error;return;}
+  function paint(id,label,m){
+    var cap=document.getElementById(id);
+    if(!m){cap.innerHTML=label+'<br>측정 전…';return;}
+    if(m.error){cap.innerHTML=label+'<br>오류: '+m.error;return;}
     var fit=m.clipped===0;
     cap.innerHTML=label+'<br>뷰포트 '+m.iw+'×'+m.ih+' · 모드 <b>'+m.mode+'</b><br>'+
-      '영상카드 '+m.cw+'×'+m.ch+'px · top '+m.top+' → bottom '+m.bottom+'<br>'+
-      '첫 화면 잘림 <span class="'+(fit?'ok':'ng')+'">'+m.clipped+'px</span> '+
-      (fit?'✅ 한 화면에 온전히 들어감':'❌ 잘림')+'<br>'+
+      '영상카드 <b>'+m.cw+'×'+m.ch+'px</b> · top '+m.top+' → bottom <b>'+m.bottom+'</b><br>'+
+      '첫 화면 잘림 <span class="'+(fit?'ok':'ng')+'">'+m.clipped+'px</span> '+(fit?'✅ 온전히 들어감':'❌ 잘림')+'<br>'+
       '배지/제목 top '+m.headTop+' · 토글 top '+m.toggleTop+' · 핵심포인트 top '+m.infoTop+'<br>'+
-      'word-break:'+m.keepAll+' · 문서높이 '+m.scrollH;
+      'word-break:'+m.wb;
   }
   function tick(){
-    paint(document.getElementById('capA'),'<b>BEFORE</b> 수정 전 (390×844)',measure(document.getElementById('fA')));
-    paint(document.getElementById('capB'),'<b>AFTER</b> 수정 후 라이브 (390×844)',measure(document.getElementById('fB')));
-    paint(document.getElementById('capC'),'<b>AFTER</b> 작은 화면 (360×740)',measure(document.getElementById('fC')));
+    paint('capA','<b>BEFORE</b> 수정 전 · 390×844',measure(document.getElementById('fA')));
+    paint('capB','<b>AFTER</b> 수정 후 라이브 · 390×844',measure(document.getElementById('fB')));
+    paint('capC','<b>BEFORE</b> 수정 전 · 390×700',measure(document.getElementById('fC')));
+    paint('capD','<b>AFTER</b> 수정 후 라이브 · 390×700',measure(document.getElementById('fD')));
   }
-  ['fA','fB','fC'].forEach(function(id){
-    var f=document.getElementById(id);
-    f.addEventListener('load',function(){setTimeout(tick,400);});
-  });
-  setTimeout(tick,1200); setTimeout(tick,2500); setTimeout(tick,4000);
+  // 로딩이 멈춘 iframe(about:blank)은 한 번 다시 요청
+  var retried={};
+  function revive(){
+    ['fA','fB','fC','fD'].forEach(function(id){
+      var f=document.getElementById(id);
+      var d=null; try{d=f.contentDocument;}catch(e){}
+      if(d && d.location.href==='about:blank' && !retried[id]){
+        retried[id]=1; f.src=f.src.split('&_r')[0]+'&_r=1';
+      }
+    });
+  }
+  setTimeout(revive,6000); setTimeout(revive,14000);
+  [800,2000,4000,7000,11000,16000,22000].forEach(function(t){setTimeout(tick,t);});
 })();
 </script>
 </body>
