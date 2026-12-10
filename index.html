@@ -87,8 +87,8 @@
     .wrap{padding:calc(6px + env(safe-area-inset-top)) 8px calc(28px + env(safe-area-inset-bottom));gap:12px;}
     .video-block{order:-1;}
     .video-stage{width:100%;}
-    /* 9:16 카드가 첫 화면 높이를 넘지 않도록 폭을 높이 기준으로 제한(짧은 화면 대비) */
-    .video-card.is-portrait{max-width:min(100%, calc((100vh - 16px) * 0.5625));max-width:min(100%, calc((100dvh - 16px) * 0.5625));border-radius:14px;}
+    /* 9:16 카드가 첫 화면 높이를 넘지 않도록 폭을 높이 기준으로 제한(짧은 화면·노치 안전영역 반영) */
+    .video-card.is-portrait{max-width:min(100%, calc((100vh - 10px - env(safe-area-inset-top)) * 0.5625));max-width:min(100%, calc((100dvh - 10px - env(safe-area-inset-top)) * 0.5625));border-radius:14px;}
   }
 
   /* 가로로 눕힌 휴대폰(높이 520px 이하): 영상을 위로 올리고 첫 화면 높이에 맞춰 폭 제한 */
