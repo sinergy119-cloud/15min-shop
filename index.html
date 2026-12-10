@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="더조은15분샵">
 <meta property="og:title" content="더조은15분샵 · 내 가게 안의 작은 수익 공간">
-<meta property="og:description" content="기존 매장 그대로, 공간만 조금 내어주면 시작되는 초음파 테라피 샵인샵 (12월 27일 마감)">
+<meta property="og:description" content="기존 매장 그대로, 공간만 조금 내어 주시면 시작되는 초음파 테라피 샵인샵 (12월 27일 마감)">
 <meta property="og:image" content="https://sinergy119-cloud.github.io/15min-shop/og-thumb.jpg?v=6">
 <meta property="og:image:secure_url" content="https://sinergy119-cloud.github.io/15min-shop/og-thumb.jpg?v=6">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="더조은15분샵 · 내 가게 안의 작은 수익 공간">
-<meta name="twitter:description" content="기존 매장 그대로, 공간만 조금 내어주면 시작되는 초음파 테라피 샵인샵 (12월 27일 마감)">
+<meta name="twitter:description" content="기존 매장 그대로, 공간만 조금 내어 주시면 시작되는 초음파 테라피 샵인샵 (12월 27일 마감)">
 <meta name="twitter:image" content="https://sinergy119-cloud.github.io/15min-shop/og-thumb.jpg?v=6">
 <meta name="theme-color" content="#18111c">
 <style>
@@ -41,18 +41,27 @@
   .video-card{background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.45);width:100%;aspect-ratio:16/9;transition:max-width .25s ease;}
   .video-box{position:relative;}
 
-  /* 영상 위 플로팅 카톡 채널 버튼 — 기본은 반투명 다크/골드, 엔드카드·일시정지 시 카카오 옐로로 강조 */
-  .kakao-float{position:absolute;top:12px;right:12px;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 8px;border-radius:999px;background:rgba(24,17,28,.62);border:1px solid rgba(255,209,102,.55);color:var(--gold);text-decoration:none;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:12.5px;font-weight:800;line-height:1.15;letter-spacing:-0.01em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .2s ease;}
-  .kakao-float .ico{font-size:13px;line-height:1;}
-  .kakao-float:hover{color:#fff0c2;border-color:rgba(255,209,102,.9);}
+  /* 영상 위 플로팅 카톡 채널 버튼 — 기본은 반투명 다크/골드, 엔드카드·일시정지 시 카카오 옐로로 강조
+     어제 닥터지오 1장에 쓰인 '빛 스캔'을 버튼에 옮겨, 재생 중에도 주기적으로 빛이 훑고 지나갑니다. */
+  .kakao-float{--sheen:rgba(255,255,255,.62);position:absolute;top:12px;right:12px;z-index:4;display:inline-flex;align-items:center;gap:8px;padding:11px 19px 12px;border-radius:999px;background:rgba(24,17,28,.68);border:1px solid rgba(255,209,102,.65);color:var(--gold);text-decoration:none;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:15px;font-weight:900;line-height:1.15;letter-spacing:-0.01em;overflow:hidden;isolation:isolate;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 14px rgba(255,209,102,.22);transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .2s ease;}
+  /* 좌→우로 훑고 지나가는 빛 스캔 (sheen) */
+  .kakao-float::before{content:"";position:absolute;top:-70%;bottom:-70%;left:0;width:44%;pointer-events:none;z-index:0;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,var(--sheen) 42%,rgba(255,255,255,.95) 50%,var(--sheen) 58%,rgba(255,255,255,0) 100%);transform:skewX(-18deg) translateX(-320%);animation:kakaoSheen 4.6s cubic-bezier(.45,.05,.3,1) infinite;}
+  .kakao-float .ico{position:relative;z-index:1;font-size:18px;line-height:1;}
+  .kakao-float .lbl{position:relative;z-index:1;}
+  .kakao-float:hover{color:#fff0c2;border-color:rgba(255,209,102,.95);box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(255,209,102,.4);}
   .kakao-float:active{transform:scale(.97);}
-  .kakao-float.is-hot{background:var(--kakao);color:var(--kakao-ink);border-color:var(--kakao);box-shadow:0 8px 22px rgba(254,229,0,.42),0 0 0 0 rgba(254,229,0,.55);animation:kakaoPulse 1.9s cubic-bezier(.22,.61,.36,1) infinite;}
+  .kakao-float.is-hot{--sheen:rgba(255,255,255,.9);background:var(--kakao);color:var(--kakao-ink);border-color:var(--kakao);box-shadow:0 8px 22px rgba(254,229,0,.42),0 0 0 0 rgba(254,229,0,.55);animation:kakaoPulse 1.9s cubic-bezier(.22,.61,.36,1) infinite;}
+  .kakao-float.is-hot::before{animation-duration:3s;}
+  @keyframes kakaoSheen{
+    0%{transform:skewX(-18deg) translateX(-320%);}
+    52%,100%{transform:skewX(-18deg) translateX(560%);}
+  }
   @keyframes kakaoPulse{
     0%{box-shadow:0 8px 22px rgba(254,229,0,.45),0 0 0 0 rgba(254,229,0,.55);}
     70%{box-shadow:0 8px 22px rgba(254,229,0,.30),0 0 0 10px rgba(254,229,0,0);}
     100%{box-shadow:0 8px 22px rgba(254,229,0,.45),0 0 0 0 rgba(254,229,0,0);}
   }
-  @media (prefers-reduced-motion:reduce){.kakao-float.is-hot{animation:none;}}
+  @media (prefers-reduced-motion:reduce){.kakao-float{animation:none;}.kakao-float::before{animation:none;transform:skewX(-18deg) translateX(-320%);}.kakao-float.is-hot{animation:none;}}
   .video-card.is-portrait{aspect-ratio:9/16;max-width:420px;}
   .video-card.is-landscape{aspect-ratio:16/9;max-width:none;}
   video{width:100%;height:100%;display:block;background:#000;object-fit:contain;}
@@ -104,16 +113,16 @@
   <header class="hero">
     <span class="top-badge">✨ 연말 특별 프로모션 · 12월 27일 마감</span>
     <h1>내 가게 안에 작은 수익 공간 하나 더</h1>
-    <p class="sub">기존 매장 그대로, 작은 공간만 내어주면 시작되는 더조은15분샵 초음파 테라피 샵인샵을 60초 영상으로 확인해 보세요.</p>
+    <p class="sub">기존 매장 그대로, 공간만 조금 내어 주시면 시작되는 더조은15분샵 초음파 테라피 샵인샵을 60초 영상으로 확인해 보세요.</p>
   </header>
 
   <div class="video-block">
     <div class="video-stage">
       <div id="videoCard" class="video-card video-box">
         <video id="promoVideo" controls playsinline preload="metadata" poster="og-thumb.jpg?v=6">
-          <source src="video.mp4?v=9" type="video/mp4">
+          <source src="video.mp4?v=10" type="video/mp4">
         </video>
-        <a id="kakaoFloat" class="kakao-float" href="https://pf.kakao.com/_xcxexnxmX" target="_blank" rel="noopener" aria-label="카카오톡 채널 더조은15분샵 1:1 상담 바로가기"><span class="ico" aria-hidden="true">💬</span><span>카톡 채널 상담</span></a>
+        <a id="kakaoFloat" class="kakao-float" href="https://pf.kakao.com/_xcxexnxmX" target="_blank" rel="noopener" aria-label="카카오톡 채널 더조은15분샵 1:1 상담 바로가기"><span class="ico" aria-hidden="true">💬</span><span class="lbl">카톡 채널 상담</span></a>
       </div>
     </div>
 
@@ -152,8 +161,8 @@
 (function () {
   // 접속 화면 비율에 따라 16:9(PC·가로) / 9:16(모바일·세로) 영상을 자동 선택
   var SOURCES = {
-    portrait:  { src: 'video-9x16.mp4?v=3', poster: 'poster-9x16.jpg?v=1' },
-    landscape: { src: 'video.mp4?v=9',      poster: 'og-thumb.jpg?v=6' }
+    portrait:  { src: 'video-9x16.mp4?v=4', poster: 'poster-9x16.jpg?v=1' },
+    landscape: { src: 'video.mp4?v=10',      poster: 'og-thumb.jpg?v=6' }
   };
   var card = document.getElementById('videoCard');
   var video = document.getElementById('promoVideo');
