@@ -16,17 +16,25 @@ iframe{border:0;display:block;background:#18111c}
     <iframe class="f ph" data-tx="120" data-hot="1" src="index.html?v=10" width="390" height="844"></iframe></div>
 </div>
 <script>
+function apply(f) {
+  var d = f.contentDocument;
+  if (!d) return false;
+  var b = d.getElementById('kakaoFloat');
+  if (!b || !d.head) return false;
+  if (f.dataset.hot) b.classList.add('is-hot');
+  if (d.getElementById('sheenfix')) return true;
+  var st = d.createElement('style');
+  st.id = 'sheenfix';
+  st.textContent = '.kakao-float::before{animation:none!important;transform:skewX(-20deg) translateX(' + f.dataset.tx + '%)!important;}';
+  d.head.appendChild(st);
+  return true;
+}
 [].slice.call(document.querySelectorAll('iframe.ph')).forEach(function (f) {
-  f.addEventListener('load', function () {
-    try {
-      var d = f.contentDocument, b = d.getElementById('kakaoFloat');
-      if (!b) return;
-      if (f.dataset.hot) b.classList.add('is-hot');
-      var st = d.createElement('style');
-      st.textContent = '.kakao-float::before{animation:none!important;transform:skewX(-20deg) translateX(' + f.dataset.tx + '%)!important;}';
-      d.head.appendChild(st);
-    } catch (e) {}
-  });
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    if (apply(f) || tries > 100) clearInterval(iv);
+  }, 100);
 });
 </script>
 </body></html>
