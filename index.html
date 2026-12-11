@@ -45,7 +45,7 @@
      어제 닥터지오 1장에 쓰인 '빛 스캔'을 버튼에 옮겨, 재생 중에도 주기적으로 빛이 훑고 지나갑니다. */
   .kakao-float{position:absolute;top:12px;right:12px;z-index:4;display:inline-flex;align-items:center;gap:8px;padding:11px 19px 12px;border-radius:999px;background:rgba(24,17,28,.68);border:1px solid rgba(255,209,102,.65);color:var(--gold);text-decoration:none;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:15px;font-weight:900;line-height:1.15;letter-spacing:-0.01em;overflow:hidden;isolation:isolate;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 14px rgba(255,209,102,.22);transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .2s ease;}
   /* 좌→우로 훑고 지나가는 빛 스캔 (sheen) */
-  .kakao-float::before{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:30%;pointer-events:none;z-index:0;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,246,214,.34) 38%,rgba(255,255,255,.62) 50%,rgba(255,246,214,.34) 62%,rgba(255,255,255,0) 100%);transform:skewX(-20deg) translateX(-170%);animation:kakaoSheen 3.8s cubic-bezier(.5,0,.35,1) infinite;}
+  .kakao-float::before{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:23%;pointer-events:none;z-index:0;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,246,214,.20) 36%,rgba(255,255,255,.58) 50%,rgba(255,246,214,.20) 64%,rgba(255,255,255,0) 100%);transform:skewX(-20deg) translateX(-190%);animation:kakaoSheen 3.8s cubic-bezier(.5,0,.35,1) infinite;}
   .kakao-float .ico{position:relative;z-index:1;font-size:18px;line-height:1;}
   .kakao-float .lbl{position:relative;z-index:1;}
   .kakao-float:hover{color:#fff0c2;border-color:rgba(255,209,102,.95);box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(255,209,102,.4);}
@@ -53,15 +53,15 @@
   .kakao-float.is-hot{background:var(--kakao);color:var(--kakao-ink);border-color:var(--kakao);box-shadow:0 8px 22px rgba(254,229,0,.42),0 0 0 0 rgba(254,229,0,.55);animation:kakaoPulse 1.9s cubic-bezier(.22,.61,.36,1) infinite;}
   .kakao-float.is-hot::before{animation-duration:2.6s;}
   @keyframes kakaoSheen{
-    0%{transform:skewX(-20deg) translateX(-170%);}
-    32%,100%{transform:skewX(-20deg) translateX(380%);}
+    0%{transform:skewX(-20deg) translateX(-190%);}
+    32%,100%{transform:skewX(-20deg) translateX(470%);}
   }
   @keyframes kakaoPulse{
     0%{box-shadow:0 8px 22px rgba(254,229,0,.45),0 0 0 0 rgba(254,229,0,.55);}
     70%{box-shadow:0 8px 22px rgba(254,229,0,.30),0 0 0 10px rgba(254,229,0,0);}
     100%{box-shadow:0 8px 22px rgba(254,229,0,.45),0 0 0 0 rgba(254,229,0,0);}
   }
-  @media (prefers-reduced-motion:reduce){.kakao-float{animation:none;}.kakao-float::before{animation:none;transform:skewX(-20deg) translateX(-170%);}.kakao-float.is-hot{animation:none;}}
+  @media (prefers-reduced-motion:reduce){.kakao-float{animation:none;}.kakao-float::before{animation:none;transform:skewX(-20deg) translateX(-190%);}.kakao-float.is-hot{animation:none;}}
   .video-card.is-portrait{aspect-ratio:9/16;max-width:420px;}
   .video-card.is-landscape{aspect-ratio:16/9;max-width:none;}
   video{width:100%;height:100%;display:block;background:#000;object-fit:contain;}
