@@ -16,14 +16,14 @@ iframe{border:0;display:block;background:#18111c}
     <iframe class="f" src="index.html?v=10" width="1280" height="800"></iframe></div>
 </div>
 <div class="row">
-  <div><div class="cap">D · 빛 스캔 위상 고정 0.25s</div>
-    <iframe class="f ph" data-delay="-0.25s" src="index.html?v=10" width="390" height="844"></iframe></div>
-  <div><div class="cap">E · 빛 스캔 위상 고정 0.55s</div>
-    <iframe class="f ph" data-delay="-0.55s" src="index.html?v=10" width="390" height="844"></iframe></div>
-  <div><div class="cap">F · 빛 스캔 위상 고정 0.85s</div>
-    <iframe class="f ph" data-delay="-0.85s" src="index.html?v=10" width="390" height="844"></iframe></div>
-  <div><div class="cap">G · is-hot + 위상 고정 0.30s</div>
-    <iframe class="f ph" id="hotph" data-delay="-0.30s" data-hot="1" src="index.html?v=10" width="390" height="844"></iframe></div>
+  <div><div class="cap">D · 빛 스캔 위치 고정(좌 20%)</div>
+    <iframe class="f ph" data-tx="20" src="index.html?v=10" width="390" height="844"></iframe></div>
+  <div><div class="cap">E · 빛 스캔 위치 고정(가운데 116%)</div>
+    <iframe class="f ph" data-tx="116" src="index.html?v=10" width="390" height="844"></iframe></div>
+  <div><div class="cap">F · 빛 스캔 위치 고정(우 230%)</div>
+    <iframe class="f ph" data-tx="230" src="index.html?v=10" width="390" height="844"></iframe></div>
+  <div><div class="cap">G · is-hot + 빛 스캔 가운데</div>
+    <iframe class="f ph" id="hotph" data-tx="116" data-hot="1" src="index.html?v=10" width="390" height="844"></iframe></div>
 </div>
 <script>
 function ready(f){ if (f.contentDocument && f.contentDocument.getElementById('kakaoFloat')) return true; return false; }
@@ -40,7 +40,7 @@ document.getElementById('hot').addEventListener('load', function () {
       if (!b) return;
       if (f.dataset.hot) b.classList.add('is-hot');
       var st = d.createElement('style');
-      st.textContent = '.kakao-float::before,.kakao-float.is-hot::before{animation-delay:' + f.dataset.delay + '!important;animation-play-state:paused!important;}';
+      st.textContent = '.kakao-float::before,.kakao-float.is-hot::before{animation:none!important;transform:skewX(-20deg) translateX(' + f.dataset.tx + '%)!important;}';
       d.head.appendChild(st);
     } catch (e) {}
   });
